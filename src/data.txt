@@ -1,0 +1,135 @@
+const roomDataTotal = {
+  wecheckin: {
+      budgetRooms: {
+          king_bed: 20,
+          queen_bed: 10,
+          twin_bed: 30,
+          total: 60
+      },
+      standardRooms: {
+          king_bed: 15,
+          queen_bed: 10,
+          twin_bed: 20,
+          total: 45
+      },
+      deluxRooms: {
+          king_bed: 30,
+          queen_bed: 25,
+          twin_bed: 15,
+          total: 70
+      },
+      total: 175
+  }
+};
+
+
+const sampleData = [
+    // Budget Rooms
+    {
+      guest_name: "John Doe",
+      company_name: "wecheckin",
+      check_in_date: "2024-01-03",
+      check_out_date: "2024-01-05",
+      booking_status: "confirmed",
+      room_type: "budgetRooms",
+      bed_type: "king_bed",
+      room_no: "1A"
+    },
+    {
+      guest_name: "Alice Johnson",
+      company_name: "wecheckin",
+      check_in_date: "2024-01-05",
+      check_out_date: "2024-01-08",
+      booking_status: "confirmed",
+      room_type: "budgetRooms",
+      bed_type: "queen_bed",
+      room_no: "2A"
+    },
+    {
+      guest_name: "Robert Brown",
+      company_name: "wecheckin",
+      check_in_date: "2024-01-07",
+      check_out_date: "2024-01-09",
+      booking_status: "confirmed",
+      room_type: "budgetRooms",
+      bed_type: "twin_bed",
+      room_no: "3A"
+    },
+  
+    // Standard Rooms
+    {
+      guest_name: "Jane Smith",
+      company_name: "wecheckin",
+      check_in_date: "2024-01-04",
+      check_out_date: "2024-01-06",
+      booking_status: "cancelled",
+      room_type: "standardRooms",
+      bed_type: "king_bed",
+      room_no: "4A"
+    },
+    {
+      guest_name: "Vikas",
+      company_name: "wecheckin",
+      check_in_date: "2024-01-05",
+      check_out_date: "2024-01-07",
+      booking_status: "confirmed",
+      room_type: "standardRooms",
+      bed_type: "twin_bed",
+      room_no: "5A"
+    },
+    {
+      guest_name: "Michael Scott",
+      company_name: "wecheckin",
+      check_in_date: "2024-01-06",
+      check_out_date: "2024-01-09",
+      booking_status: "confirmed",
+      room_type: "standardRooms",
+      bed_type: "queen_bed",
+      room_no: "6A"
+    },
+  
+    // Deluxe Rooms
+    {
+      guest_name: "",
+      company_name: "wecheckin",
+      check_in_date: "2024-01-05",
+      check_out_date: "2024-01-07",
+      booking_status: "OOO",
+      room_type: "deluxRooms",
+      bed_type: "twin_bed",
+      room_no: "7A",
+      reason: "Maintenance"
+    },
+    {
+      guest_name: "Emily Clark",
+      company_name: "wecheckin",
+      check_in_date: "2024-01-08",
+      check_out_date: "2024-01-10",
+      booking_status: "confirmed",
+      room_type: "deluxRooms",
+      bed_type: "king_bed",
+      room_no: "8A"
+    },
+    {
+      guest_name: "Chris Evans",
+      company_name: "wecheckin",
+      check_in_date: "2024-01-09",
+      check_out_date: "2024-01-12",
+      booking_status: "cancelled",
+      room_type: "deluxRooms",
+      bed_type: "queen_bed",
+      room_no: "9A"
+    }
+  ];
+  
+
+export function getRoomDataTotal(companyName){
+    return roomDataTotal[companyName];
+}
+
+export function getSampleData(){
+    return sampleData;
+}
+
+
+	

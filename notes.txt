@@ -1,0 +1,211 @@
+//backend we create collection
+
+
+collection has following field 
+    Guest Name ,
+    Company Name ,
+    Check-In Date ,
+    Check-Out Date ,
+    Booking Status ,
+    Room Type ,
+    Bed Type ,
+now we need data in the following ways 
+    company_name x date x count x room_type x bed_type x status 
+Guest Name : Company Name : Check-In Date : Check-Out Date : Booking Status : Room Type : Bed Type
+
+
+
+
+    we will prefill the values
+
+    total 
+     company_name x room_type x bed_type
+
+we also need to show pop up now as UI complicates become hard to do with node js only needed react also
+
+so here how to do it 
+
+person select the date range if not selected will select 7 days from today
+min date should be today 
+
+// ok for that one i will select all the entries with logic of 
+ >=check_in_date <= check_out_date
+now in o/p i will create each company wise_date
+company_data : {
+    'date_1':{
+        'total':70,
+        'occupied':{
+            'total': 30,
+            'show_data_click':'room_type',
+            'room_type':{
+                'budget':{
+                    'total':10,
+
+                    'bed_type':{
+
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+check_in_date , 
+
+occupied : data for the day filter's are 
+ date : D ,
+ company : C,
+ status: confirmed,
+ check_in_date >=D and check_out_date <=D
+ room_type : [],
+ bed_type:[],
+ fieldToShow : guest_name,room_no ,room_type,bed_type
+
+arrival : filters 
+ date : D,
+ company : C 
+ status : confirmed,
+ check_in_date <= D,
+ room_type : [],
+ bed_type:[],
+ fieldToShow : guest_name,room_no ,room_type,bed_type
+
+departure : filters,
+ date : D,
+ company : C 
+ status : confirmed,
+ check_out_date = D,
+ room_type : [],
+ bed_type:[],
+ fieldToShow : guest_name,room_no ,room_type,bed_type
+
+ooo: filters 
+ date : D,
+ company : C 
+ status : OOO,
+ check_out_date = D,
+ room_type : [],
+ bed_type:[],
+ fieldToShow : room_no ,room_type,bed_type,reason
+
+data to show 
+ company_name,check_in_date,check_out_date,room_type,bed_type,guest_name,booking_status,reason,room_no
+
+
+so basically now looks good 
+ we have backend and frontend 
+we get the date range , where start and end date , company name will come 
+now we enter the backend for check_in_date >= s.d and check_out_date <= e.d , company_name
+o/p will be date level 
+now we found the total at each level 
+
+
+
+ Guest Name :
+Company Name :
+Check-In Date :
+Check-Out Date :
+Booking Status :
+Room Type :
+Bed Type :
+Room No :
+ date x
+
+TOTAL ROOMS	OCCUPIED	ARRIVAL	DEPARTURE	OUT OF ORDER	AVAILABLE	OCCUPANCY %
+
+ totalDataToRender = [
+    {
+        'date':{
+            'total':{
+                'rooms':,
+                'occupied':,
+                'arrival':,
+                'departure':,
+                'ooo',
+                available':
+                occupancy%:
+            },
+            'room_type':{
+                'bed_type':{
+                    'total':{
+                        'rooms':
+                        'occupied':0,
+                        'available':0,
+                        'departure':0,
+                        'ooo':0,
+                        'available':x,
+                        'occupancy %':''
+                    }
+                }
+            }
+        }
+    }
+ ]
+
+ //i will do the loop at each level 
+ // and just increase this counter
+ //once increase will fill the available and occupancy
+ //and thendo the sum up so frombasic i will start doing sum up
+
+
+const roomData = {
+    'wecheckin' : {
+        'budgetRooms' :{
+            'king_bed':{
+                'total':20
+            },
+            'queen_bed' :{
+                'total': 10
+            },
+            'twin_bed':{
+                'total':30
+            },
+            'total_sum':{}
+        },
+        'standardRooms' :{
+            'king_bed':{
+                'total':15
+            },
+            'queen_bed' :{
+                'total': 17
+            },
+            'twin_bed':{
+                'total':20
+            }
+        },
+        'deluxRooms' :{
+            'king_bed':{
+                'total':30
+            },
+            'queen_bed' :{
+                'total': 25
+            },
+            'twin_bed':{
+                'total':15
+            }
+        }
+    }
+};
+
+
+
+//todo 
+//check the query
+
+
+Guest Name :
+Company Name :
+Check-In Date :
+Check-Out Date :
+Booking Status :
+Room No.:
+Room Type :
+Bed Type :
+
+
+resume not good 
+not have grap of the projects
+
+know very basic 
+not remeber

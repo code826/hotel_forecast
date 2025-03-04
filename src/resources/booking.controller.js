@@ -74,7 +74,7 @@ class BookingController{
   
         }
         //TODO need to pass company name based ont hat get the totalData
-        let totalHotelData = getRoomDataTotal("wecheckin");
+        let totalHotelData = getRoomDataTotal("staayzHotel");
         let totalSample = {
           'rooms': 0,
           'occupied':0,
@@ -124,12 +124,13 @@ class BookingController{
             let item = bookingData[date][i];
             
             if(item['booking_status'] == "confirmed"){
-              totalData[date][item['room_type']][item['bed_type']]['total']['occupied']++;
-              totalData[date][item['room_type']]['total']['occupied']++;
-              totalData[date]['total']['occupied']++;
-  
-  
-              if(moment(item['check_in_date']).isSameOrBefore(moment(date))){
+              if(moment(date).isBefore(moment(item['check_out_date']))){
+                totalData[date][item['room_type']][item['bed_type']]['total']['occupied']++;
+                totalData[date][item['room_type']]['total']['occupied']++;
+                totalData[date]['total']['occupied']++;
+              }
+              
+              if(moment(item['check_in_date']).isSame(moment(date))){
                 totalData[date][item['room_type']][item['bed_type']]['total']['arrival']++;
                 totalData[date][item['room_type']]['total']['arrival']++;
                 totalData[date]['total']['arrival']++;
@@ -153,22 +154,22 @@ class BookingController{
   
         // function to calculate the available and occpancy %
         for(let date in totalData){
-           totalData[date]['total']['available'] = totalData[date]['total']['rooms'] + totalData[date]['total']['departure'] -(totalData[date]['total']['occupied'] + totalData[date]['total']['arrival'] + totalData[date]['total']['ooo']);
-           totalData[date]['total']['occupancy'] = ((totalData[date]['total']['occupied'] + totalData[date]['total']['arrival'] -totalData[date]['total']['departure'] ) / ( totalData[date]['total']['rooms'])*100).toFixed(2) + "%";
+           totalData[date]['total']['available'] = totalData[date]['total']['rooms']  - (totalData[date]['total']['occupied'] + totalData[date]['total']['ooo']);
+           totalData[date]['total']['occupancy'] = ((totalData[date]['total']['occupied'] ) / ( totalData[date]['total']['rooms'])*100).toFixed(2) + "%";
            
            for(let room_type in totalData[date]){
             if(room_type == 'total'){
               continue;
             }
-            totalData[date][room_type]['total']['available'] = totalData[date][room_type]['total']['rooms'] + totalData[date][room_type]['total']['departure'] -(totalData[date][room_type]['total']['occupied'] + totalData[date][room_type]['total']['arrival'] + totalData[date][room_type]['total']['ooo']);
-            totalData[date][room_type]['total']['occupancy'] = ((totalData[date][room_type]['total']['occupied'] + totalData[date][room_type]['total']['arrival'] -totalData[date][room_type]['total']['departure']) / ( totalData[date][room_type]['total']['rooms'])*100).toFixed(2) + "%";
+            totalData[date][room_type]['total']['available'] = totalData[date][room_type]['total']['rooms']  -(totalData[date][room_type]['total']['occupied'] + totalData[date][room_type]['total']['ooo']);
+            totalData[date][room_type]['total']['occupancy'] = ((totalData[date][room_type]['total']['occupied']) / ( totalData[date][room_type]['total']['rooms'])*100).toFixed(2) + "%";
             
             for(let bed_type in totalData[date][room_type]){
               if(bed_type == 'total'){
                 continue;
               }
-              totalData[date][room_type][bed_type]['total']['available'] = totalData[date][room_type][bed_type]['total']['rooms'] + totalData[date][room_type][bed_type]['total']['departure'] -(totalData[date][room_type][bed_type]['total']['occupied'] + totalData[date][room_type][bed_type]['total']['arrival'] + totalData[date][room_type][bed_type]['total']['ooo']);
-              totalData[date][room_type][bed_type]['total']['occupancy'] = ((totalData[date][room_type][bed_type]['total']['occupied'] + totalData[date][room_type][bed_type]['total']['arrival'] - totalData[date][room_type][bed_type]['total']['departure']) / ( totalData[date][room_type][bed_type]['total']['rooms'])*100).toFixed(2) + "%";;
+              totalData[date][room_type][bed_type]['total']['available'] = totalData[date][room_type][bed_type]['total']['rooms'] - (totalData[date][room_type][bed_type]['total']['occupied'] + totalData[date][room_type][bed_type]['total']['ooo']);
+              totalData[date][room_type][bed_type]['total']['occupancy'] = ((totalData[date][room_type][bed_type]['total']['occupied']) / ( totalData[date][room_type][bed_type]['total']['rooms'])*100).toFixed(2) + "%";;
             }
   
            } 
@@ -189,8 +190,7 @@ class BookingController{
     async  createBooking(req,res,next) {
       try {
         let {guest_name,company_name,check_in_date,check_out_date,booking_status,room_type,bed_type,reason,room_no} = req.body;
-        room_no = "Not Defined";
-  
+        
         if(!isValidBookingStatus(booking_status)){
             return res.status(400).json({
               success:false,
@@ -217,6 +217,13 @@ class BookingController{
             success:false,
             message:'Bed Type Is Not Valid Value'
           })
+        }
+
+        if (typeof room_no !== "string" || room_no.trim() === "") {           
+          return res.status(400).json({
+            success: false,
+            message: "Please Mention A Valid Room Number"
+          });
         }
 
         if (!moment(check_in_date, "YYYY-MM-DD", true).isValid() || 
@@ -331,8 +338,7 @@ class BookingController{
       try {
         const {_id} = req.params;
         let {guest_name,company_name,check_in_date,check_out_date,booking_status,room_type,bed_type,reason,room_no} = req.body;
-        room_no = "Not Defined";
-
+        
         if (!_id) {
           throw new ApplicationError("Booking ID (_id) is required");
         }
@@ -357,6 +363,13 @@ class BookingController{
   
         if(!isValidBedType(bed_type)){
           throw new ApplicationError('Bed Type Is Not Valid Value');
+        }
+
+        if (typeof room_no !== "string" || room_no.trim() === "") {           
+          return res.status(400).json({
+            success: false,
+            message: "Please Mention A Valid Room Number"
+          });
         }
 
         if (!moment(check_in_date, "YYYY-MM-DD", true).isValid() || 

@@ -1,55 +1,55 @@
 const roomDataTotal = {
-  wecheckin: {
+  staayzHotel: {
     budgetRooms: {
-      kingBed: 20,
-      queenBed: 10,
-      twinBed: 30,
-      total: 60
+      kingBed: 4,
+      queenBed: 4,
+      twinBed: 2,
+      total: 10
     },
     standardRooms: {
-      kingBed: 15,
-      queenBed: 10,
-      twinBed: 20,
-      total: 45
+      kingBed: 6,
+      queenBed: 6,
+      twinBed: 2,
+      total: 14
     },
     deluxRooms: {
-      kingBed: 10,
-      queenBed: 10,
-      twinBed: 10,
-      total: 30
+      kingBed: 3,
+      queenBed: 1,
+      twinBed: 1,
+      total: 5
     },
     clubRooms: {
-      kingBed: 3,
-      queenBed: 7,
-      twinBed: 10,
-      total: 20
+      kingBed: 2,
+      queenBed:2,
+      twinBed: 1,
+      total: 5
     },
     familyRoom: {
-      kingBed: 10,
-      queenBed: 5,
-      twinBed: 5,
-      total: 20
+      kingBed: 1,
+      queenBed: 1,
+      twinBed: 3,
+      total: 5
     },
     suite1: {
-      kingBed: 3,
-      queenBed: 2,
+      kingBed: 1,
+      queenBed: 1,
       twinBed: 1,
-      total: 6
+      total: 3
     },
     suite2: {
-      kingBed: 3,
-      queenBed: 20,
-      twinBed: 10,
-      total: 33
+      kingBed: 1,
+      queenBed: 1,
+      twinBed: 1,
+      total: 3
     },
     suite3: {
-      kingBed: 2,
-      queenBed: 2,
-      twinBed: 2,
-      total: 6
+      kingBed: 1,
+      queenBed: 1,
+      twinBed: 1,
+      total: 3
     },
 
-    total: 220
+    total: 48
   }
 };
 
@@ -153,12 +153,19 @@ const sampleData = [
   ];
   
 
-export function getRoomDataTotal(companyName){
-    return roomDataTotal[companyName];
+export function getRoomDataTotal(hotelName){
+    return roomDataTotal[hotelName];
 }
 
 export function getSampleData(){
     return sampleData;
+}
+
+export function getTotalRoomForBedAndRoom(roomType,bedType,hotelName="staayzHotel"){
+  if(roomDataTotal && roomDataTotal[hotelName] && roomDataTotal[hotelName][roomType] && roomDataTotal[hotelName][roomType][bedType]){
+    return roomDataTotal[hotelName][roomType][bedType];
+  }
+  return 0;
 }
 
 

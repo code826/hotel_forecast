@@ -1,52 +1,52 @@
 const roomDataTotal = {
   staayzHotel: {
     budgetRooms: {
-      kingBed: 4,
-      queenBed: 4,
-      twinBed: 2,
-      total: 10
+      kingBed: 0,
+      queenBed: 0,
+      twinBed: 0,
+      total: 0
     },
     standardRooms: {
-      kingBed: 6,
-      queenBed: 6,
-      twinBed: 2,
-      total: 14
+      kingBed: 24,
+      queenBed: 0,
+      twinBed: 24,
+      total: 48
     },
     deluxRooms: {
-      kingBed: 3,
-      queenBed: 1,
-      twinBed: 1,
-      total: 5
+      kingBed: 0,
+      queenBed: 0,
+      twinBed: 0,
+      total: 0
     },
     clubRooms: {
-      kingBed: 2,
-      queenBed:2,
-      twinBed: 1,
-      total: 5
+      kingBed: 0,
+      queenBed:0,
+      twinBed: 0,
+      total: 0
     },
     familyRoom: {
-      kingBed: 1,
-      queenBed: 1,
-      twinBed: 3,
-      total: 5
+      kingBed: 0,
+      queenBed: 0,
+      twinBed: 0,
+      total: 0
     },
     suite1: {
-      kingBed: 1,
-      queenBed: 1,
-      twinBed: 1,
-      total: 3
+      kingBed: 0,
+      queenBed: 0,
+      twinBed: 0,
+      total: 0
     },
     suite2: {
-      kingBed: 1,
-      queenBed: 1,
-      twinBed: 1,
-      total: 3
+      kingBed: 0,
+      queenBed: 0,
+      twinBed: 0,
+      total: 0
     },
     suite3: {
-      kingBed: 1,
-      queenBed: 1,
-      twinBed: 1,
-      total: 3
+      kingBed: 0,
+      queenBed: 0,
+      twinBed: 0,
+      total: 0
     },
 
     total: 48

@@ -4,7 +4,7 @@ var __commonJS = (cb, mod) => function __require() {
 };
 import { r as requireReact, a as requireReactDom, b as reactExports, R as React, N as NavLink, u as useRouteError, i as isRouteErrorResponse, L as Link, g as getDefaultExportFromCjs, O as Outlet, c as useNavigate, d as useParams, e as createBrowserRouter, f as RouterProvider2 } from "./vendor-r18qaxiE.js";
 var require_index_001 = __commonJS({
-  "assets/index-DKv_6Z_w.js"(exports, module) {
+  "assets/index-CPwODKIw.js"(exports, module) {
     (function polyfill() {
       const relList = document.createElement("link").relList;
       if (relList && relList.supports && relList.supports("modulepreload")) {
@@ -18120,6 +18120,7 @@ var require_index_001 = __commonJS({
       const [companyNameOption, setCompanyNameOption] = reactExports.useState({});
       reactExports.useEffect(() => {
         fetchOptions();
+        fetchData();
       }, []);
       const fetchOptions = async () => {
         try {
@@ -21913,7 +21914,7 @@ var require_index_001 = __commonJS({
         ] })
       ] }) });
     };
-    const HotelTable = ({ data, daysPerPage = 7 }) => {
+    const HotelTable = ({ data, daysPerPage = 15 }) => {
       const [currentPage, setCurrentPage] = reactExports.useState(0);
       const [expandedDates, setExpandedDates] = reactExports.useState({});
       const [popupData, setPopupData] = reactExports.useState(null);
@@ -22469,19 +22470,22 @@ var require_index_001 = __commonJS({
       const [currentPage, setCurrentPage] = reactExports.useState(0);
       const [startDate, setStartDate] = reactExports.useState(hooks().format("YYYY-MM-DD"));
       const [endDate, setEndDate] = reactExports.useState(hooks().add(7, "days").format("YYYY-MM-DD"));
-      const [company, setCompany] = reactExports.useState("");
+      const [company, setCompany] = reactExports.useState("all");
       const [companyNameOption, setCompanyNameOption] = reactExports.useState({});
-      const rowsPerPage = 5;
+      const [bookingStatus, setBookingStatus] = reactExports.useState("confirmed");
+      const [bookingStatuses, setBookingStatuses] = reactExports.useState({});
+      const rowsPerPage = 50;
       const navigate = useNavigate();
       reactExports.useEffect(() => {
         fetchOptions();
-        setCompany("all");
+        fetchBookings();
       }, []);
       const fetchOptions = async () => {
         try {
           const response = await axios.get(getUrl("options-data"));
           if (response.status === 200 && response.data.success) {
             setCompanyNameOption(response.data.data.companyNames);
+            setBookingStatuses(response.data.data.bookingStatuses);
           } else {
             y.error(response.data.message || "Failed to fetch options");
           }
@@ -22498,7 +22502,8 @@ var require_index_001 = __commonJS({
         setLoading(true);
         try {
           const response = await axios.get(getUrl("get-booking-data"), {
-            params: { startDate, endDate, company }
+            params: { startDate, endDate, company, bookingStatus }
+            // Include bookingStatus
           });
           if (response.status === 200 && response.data.success) {
             setBookings(response.data.data);
@@ -22579,6 +22584,16 @@ var require_index_001 = __commonJS({
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "select",
+            {
+              value: bookingStatus,
+              onChange: (e) => setBookingStatus(e.target.value),
+              className: "p-2 border rounded-md",
+              required: true,
+              children: Object.keys(bookingStatuses).map((key) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: key, children: bookingStatuses[key] }, key))
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
             "button",
             {
               onClick: fetchBookings,
@@ -22593,6 +22608,7 @@ var require_index_001 = __commonJS({
             /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Company" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Check-In" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Check-Out" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Room No" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Status" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Actions" })
           ] }) }),
@@ -22601,6 +22617,7 @@ var require_index_001 = __commonJS({
             /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-2", children: booking.company_name }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-2", children: booking.check_in_date }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-2", children: booking.check_out_date }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-2", children: booking.room_no }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-2", children: booking.booking_status }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("td", { className: "border p-2 flex gap-2", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -22926,4 +22943,4 @@ var require_index_001 = __commonJS({
   }
 });
 export default require_index_001();
-//# sourceMappingURL=index-DKv_6Z_w.js.map
+//# sourceMappingURL=index-CPwODKIw.js.map

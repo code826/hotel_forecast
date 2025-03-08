@@ -295,7 +295,7 @@ class BookingController{
 
     async getBookingData(req,res,next){
       try {
-        let { startDate, endDate, company } = req.query;
+        let { startDate, endDate, company,bookingStatus } = req.query;
   
         // Validate required parameters
         if (!startDate || !endDate || !company) {
@@ -320,8 +320,11 @@ class BookingController{
         if(!isValidCompanyName(companyName)){
           throw new ApplicationError("Company name cannot be empty",400);
         }
+        if(!isValidBookingStatus(bookingStatus)){
+          throw new ApplicationError("Booking Status Is Not Valid",400);
+        }
   
-        let resp = await this.repository.getBookingData(startDate,endDate,companyName);
+        let resp = await this.repository.getBookingData(startDate,endDate,companyName,bookingStatus);
         return res.status(200).json({
           success : true,
           data:resp['data']

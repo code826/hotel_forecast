@@ -6,7 +6,7 @@ class BookingRepository{
     constructor(){
         this.collectionName = 'bookings';
     }
-    async getBookingData(startDate, endDate, companyName = 'all') {     
+    async getBookingData(startDate, endDate, companyName = 'all',bookingStatus = 'all') {     
       try {
           let db = getDatabase();
           const collection = db.collection(this.collectionName);
@@ -21,6 +21,11 @@ class BookingRepository{
           if (companyName !== 'all') {
               query.company_name = companyName;
           }
+
+          console.log(bookingStatus);
+          if (bookingStatus !== 'all') {
+            query.booking_status = bookingStatus;
+        }
   
           const result = await collection.find(query)
               .sort({ check_in_date: 1 })

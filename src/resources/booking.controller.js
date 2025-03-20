@@ -218,8 +218,16 @@ class BookingController{
             message:'Bed Type Is Not Valid Value'
           })
         }
-
-        if (typeof room_no !== "string" || room_no.trim() === "") {           
+        if (room_no === "" || room_no === null || room_no === undefined) {
+          return res.status(400).json({
+            success: false,
+            message: "Please Mention A Valid Room Number"
+          });
+        }
+        
+        room_no = Number(room_no);
+        
+        if (!Number.isInteger(room_no) || Number.isNaN(room_no)) {     
           return res.status(400).json({
             success: false,
             message: "Please Mention A Valid Room Number"
@@ -280,10 +288,11 @@ class BookingController{
         }
   
         let resp = await this.repository.setBookingData(dataToInsert);
-
         return res.status(200).json({
             success:true,
-            data:"Successfully Inserted"
+            data: {
+              _id : resp.data.id
+            }
           }
         );
         
@@ -368,13 +377,22 @@ class BookingController{
           throw new ApplicationError('Bed Type Is Not Valid Value');
         }
 
-        if (typeof room_no !== "string" || room_no.trim() === "") {           
+        if (room_no === "" || room_no === null || room_no === undefined) {
           return res.status(400).json({
             success: false,
             message: "Please Mention A Valid Room Number"
           });
         }
-
+        
+        room_no = Number(room_no);
+        
+        if (!Number.isInteger(room_no) || Number.isNaN(room_no)) {     
+          return res.status(400).json({
+            success: false,
+            message: "Please Mention A Valid Room Number"
+          });
+        }
+    
         if (!moment(check_in_date, "YYYY-MM-DD", true).isValid() || 
         !moment(check_out_date, "YYYY-MM-DD", true).isValid()) {
           throw new ApplicationError("Invalid date format. Use YYYY-MM-DD");

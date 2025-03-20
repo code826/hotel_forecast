@@ -21,14 +21,12 @@ class BookingRepository{
           if (companyName !== 'all') {
               query.company_name = companyName;
           }
-
-          console.log(bookingStatus);
           if (bookingStatus !== 'all') {
             query.booking_status = bookingStatus;
         }
   
           const result = await collection.find(query)
-              .sort({ check_in_date: 1 })
+              .sort({ check_in_date: 1,room_no : 1 })
               .toArray();
   
           return { success: true, data: result };
@@ -42,6 +40,10 @@ class BookingRepository{
             let db = getDatabase();
             const collection = db.collection(this.collectionName);
             const result = await collection.insertOne(data);
+            if(!result.acknowledged || !result.insertedId){
+              throw new ApplicationError("Unable To Save"); 
+            }
+            result.id = result.insertedId.toString();
             return { success: true, data: result };
             } catch (error) {
               console.log('error',error);

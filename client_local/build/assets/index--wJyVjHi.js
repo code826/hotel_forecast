@@ -2,9 +2,9 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
-import { r as requireReact, a as requireReactDom, b as reactExports, R as React, N as NavLink, u as useRouteError, i as isRouteErrorResponse, L as Link, g as getDefaultExportFromCjs, O as Outlet, c as useNavigate, d as useParams, e as createBrowserRouter, f as RouterProvider2 } from "./vendor-r18qaxiE.js";
+import { r as requireReact, a as requireReactDom, b as reactExports, R as React, N as NavLink, u as useRouteError, i as isRouteErrorResponse, L as Link, g as getDefaultExportFromCjs, c as useNavigate, O as Outlet, d as useParams, e as createBrowserRouter, f as RouterProvider2 } from "./vendor-r18qaxiE.js";
 var require_index_001 = __commonJS({
-  "assets/index-CPwODKIw.js"(exports, module) {
+  "assets/index--wJyVjHi.js"(exports, module) {
     (function polyfill() {
       const relList = document.createElement("link").relList;
       if (relList && relList.supports && relList.supports("modulepreload")) {
@@ -13721,6 +13721,13 @@ var require_index_001 = __commonJS({
       str = String(str);
       return str.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
     }
+    function sort2DArray(arr, index) {
+      return arr.sort((a, b) => {
+        if (a[index] < b[index]) return -1;
+        if (a[index] > b[index]) return 1;
+        return 0;
+      });
+    }
     //! moment.js
     //! version : 2.30.1
     //! authors : Tim Wood, Iskren Chernev, Moment.js contributors
@@ -18358,9 +18365,6 @@ var require_index_001 = __commonJS({
     function FaInfoCircle(props) {
       return GenIcon({ "attr": { "viewBox": "0 0 512 512" }, "child": [{ "tag": "path", "attr": { "d": "M256 8C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm0 110c23.196 0 42 18.804 42 42s-18.804 42-42 42-42-18.804-42-42 18.804-42 42-42zm56 254c0 6.627-5.373 12-12 12h-88c-6.627 0-12-5.373-12-12v-24c0-6.627 5.373-12 12-12h12v-64h-12c-6.627 0-12-5.373-12-12v-24c0-6.627 5.373-12 12-12h64c6.627 0 12 5.373 12 12v100h12c6.627 0 12 5.373 12 12v24z" }, "child": [] }] })(props);
     }
-    function FaPencilAlt(props) {
-      return GenIcon({ "attr": { "viewBox": "0 0 512 512" }, "child": [{ "tag": "path", "attr": { "d": "M497.9 142.1l-46.1 46.1c-4.7 4.7-12.3 4.7-17 0l-111-111c-4.7-4.7-4.7-12.3 0-17l46.1-46.1c18.7-18.7 49.1-18.7 67.9 0l60.1 60.1c18.8 18.7 18.8 49.1 0 67.9zM284.2 99.8L21.6 362.4.4 483.9c-2.9 16.4 11.4 30.6 27.8 27.8l121.5-21.3 262.6-262.6c4.7-4.7 4.7-12.3 0-17l-111-111c-4.8-4.7-12.4-4.7-17.1 0zM124.1 339.9c-5.5-5.5-5.5-14.3 0-19.8l154-154c5.5-5.5 14.3-5.5 19.8 0s5.5 14.3 0 19.8l-154 154c-5.5 5.5-14.3 5.5-19.8 0zM88 424h48v36.3l-64.5 11.3-31.1-31.1L51.7 376H88v48z" }, "child": [] }] })(props);
-    }
     function FaRegSadCry(props) {
       return GenIcon({ "attr": { "viewBox": "0 0 496 512" }, "child": [{ "tag": "path", "attr": { "d": "M248 8C111 8 0 119 0 256s111 248 248 248 248-111 248-248S385 8 248 8zm144 386.4V280c0-13.2-10.8-24-24-24s-24 10.8-24 24v151.4C315.5 447 282.8 456 248 456s-67.5-9-96-24.6V280c0-13.2-10.8-24-24-24s-24 10.8-24 24v114.4c-34.6-36-56-84.7-56-138.4 0-110.3 89.7-200 200-200s200 89.7 200 200c0 53.7-21.4 102.5-56 138.4zM205.8 234.5c4.4-2.4 6.9-7.4 6.1-12.4-4-25.2-34.2-42.1-59.8-42.1s-55.9 16.9-59.8 42.1c-.8 5 1.7 10 6.1 12.4 4.4 2.4 9.9 1.8 13.7-1.6l9.5-8.5c14.8-13.2 46.2-13.2 61 0l9.5 8.5c2.5 2.3 7.9 4.8 13.7 1.6zM344 180c-25.7 0-55.9 16.9-59.8 42.1-.8 5 1.7 10 6.1 12.4 4.5 2.4 9.9 1.8 13.7-1.6l9.5-8.5c14.8-13.2 46.2-13.2 61 0l9.5 8.5c2.5 2.2 8 4.7 13.7 1.6 4.4-2.4 6.9-7.4 6.1-12.4-3.9-25.2-34.1-42.1-59.8-42.1zm-96 92c-30.9 0-56 28.7-56 64s25.1 64 56 64 56-28.7 56-64-25.1-64-56-64z" }, "child": [] }] })(props);
     }
@@ -18389,11 +18393,11 @@ var require_index_001 = __commonJS({
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
             NavLink,
             {
-              to: "/bookings",
+              to: "/booking-create",
               className: ({ isActive }) => isActive ? "text-blue-500 underline" : "text-gray-700",
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(FaCog, { className: "inline-block mr-2" }),
-                " Create/View Booking"
+                " Create Booking"
               ]
             }
           ) }),
@@ -21896,23 +21900,71 @@ var require_index_001 = __commonJS({
       iconName: "plus",
       icon: [448, 512, [10133, 61543, "add"], "2b", "M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"]
     };
-    const PopupTable = ({ popUpData, onClose }) => {
+    const PopupTable = ({ popUpData, onClose, showActions = true }) => {
       const { headers, data } = popUpData;
-      return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "fixed inset-0 flex items-start justify-center p-6", style: { backgroundColor: "rgba(255, 255, 255, 0.3)" }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative bg-white p-6 rounded-lg shadow-lg w-2/3 max-h-[80vh] overflow-auto mt-10 border border-gray-300", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "button",
-          {
-            className: "absolute top-3 right-4 text-gray-600 hover:text-red-500 text-2xl font-bold",
-            onClick: onClose,
-            children: "×"
+      useNavigate();
+      const [deletedIds, setDeletedIds] = reactExports.useState(/* @__PURE__ */ new Set());
+      const handleDelete = async (id) => {
+        if (!window.confirm("Are you sure you want to delete this booking?")) return;
+        try {
+          const response = await axios.delete(`${getUrl("delete-booking-data")}/${id}`);
+          if (response.status === 200 && response.data.success) {
+            y.success("Booking deleted successfully", { position: "top-right" });
+            setDeletedIds((prev) => new Set(prev).add(id));
+          } else {
+            y.error(response.data.message || "Failed to delete booking", { position: "top-right" });
           }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-xl font-semibold mb-4", children: "Details" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "w-full border-collapse border border-gray-300 text-sm", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { className: "bg-blue-600 text-white", children: /* @__PURE__ */ jsxRuntimeExports.jsx("tr", { children: headers.map((col, index) => /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-3", children: toCamelCaseFormat(col) }, index)) }) }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { className: "text-gray-700", children: data.map((row, rowIndex) => /* @__PURE__ */ jsxRuntimeExports.jsx("tr", { className: "hover:bg-gray-100", children: row.map((cell, cellIndex) => /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-3", children: cell }, cellIndex)) }, rowIndex)) })
+        } catch (error) {
+          console.error("Error deleting booking:", error);
+          y.error("Failed to delete booking", { position: "top-right" });
+        }
+      };
+      return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "fixed inset-0 flex items-start justify-center p-6 z-50", style: { backgroundColor: "rgba(255, 255, 255, 0.3)" }, children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Lt$1, { autoClose: 3e3 }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative bg-white p-6 rounded-lg shadow-lg w-2/3 max-h-[80vh] overflow-auto mt-10 border border-gray-300 z-50", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              className: "absolute top-3 right-4 text-gray-600 hover:text-red-500 text-2xl font-bold",
+              onClick: onClose,
+              children: "×"
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-xl font-semibold mb-4", children: "Details" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "w-full border-collapse border border-gray-300 text-sm", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { className: "bg-blue-600 text-white", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { children: [
+              headers.slice(1).map((col, index) => /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-3", children: toCamelCaseFormat(col) }, index)),
+              showActions && /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-3", children: "Actions" })
+            ] }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { className: "text-gray-700", children: data.filter((row) => !deletedIds.has(row[0])).map((row, rowIndex) => {
+              const [_id, ...rowData] = row;
+              return /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { className: "hover:bg-gray-100", children: [
+                rowData.map((cell, cellIndex) => /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-3", children: cell }, cellIndex)),
+                showActions && /* @__PURE__ */ jsxRuntimeExports.jsxs("td", { className: "p-3  flex gap-2", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("button", { className: "w-full", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "a",
+                    {
+                      href: `/booking-edit/${_id}`,
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      className: "block bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-center",
+                      children: "Edit"
+                    }
+                  ) }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "button",
+                    {
+                      className: "bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded w-full",
+                      onClick: () => handleDelete(_id),
+                      children: "Delete"
+                    }
+                  )
+                ] })
+              ] }, rowIndex);
+            }) })
+          ] })
         ] })
-      ] }) });
+      ] });
     };
     const HotelTable = ({ data, daysPerPage = 15 }) => {
       const [currentPage, setCurrentPage] = reactExports.useState(0);
@@ -21927,7 +21979,7 @@ var require_index_001 = __commonJS({
         setCurrentPage(selected);
       };
       const handleOpenPopup = (date, key, filters) => {
-        const headers = ["guest_name", "company_name", "check_in_date", "check_out_date", "booking_status", "room_type", "bed_type", "reason", "room_no"];
+        const headers = ["_id", "guest_name", "company_name", "check_in_date", "check_out_date", "booking_status", "room_type", "bed_type", "reason", "room_no"];
         const bookingDataForDate = bookingData[date];
         const dataToRender = [];
         if (!bookingData && !Array.isArray(bookingData)) {
@@ -22078,6 +22130,7 @@ var require_index_001 = __commonJS({
           alert("Nothing To Show");
           return;
         }
+        sort2DArray(dataToRender, 9);
         setPopupData({
           headers,
           data: dataToRender
@@ -22284,7 +22337,9 @@ var require_index_001 = __commonJS({
               reason: "",
               room_no: ""
             });
-            setTimeout(() => navigate("/bookings"), 500);
+            y.success("Booking Created Sucessfully");
+            let _id = response.data.data["_id"];
+            setTimeout(() => navigate(`/booking-edit/${_id}`), 500);
           } else {
             y.error(response.data.message || "Some Error Occurred");
           }
@@ -22426,7 +22481,8 @@ var require_index_001 = __commonJS({
                 name: "room_no",
                 value: formData.room_no,
                 onChange: handleChange,
-                className: "w-full p-2 border rounded-md"
+                className: "w-full p-2 border rounded-md",
+                placeholder: "Please Enter -1 if there is not any Room No allocated for now"
               }
             )
           ] }),
@@ -22462,202 +22518,6 @@ var require_index_001 = __commonJS({
             "- **Manage multiple room types** and **bed configurations**."
           ] })
         ] })
-      ] });
-    };
-    const BookingTable = () => {
-      const [bookings, setBookings] = reactExports.useState([]);
-      const [loading, setLoading] = reactExports.useState(false);
-      const [currentPage, setCurrentPage] = reactExports.useState(0);
-      const [startDate, setStartDate] = reactExports.useState(hooks().format("YYYY-MM-DD"));
-      const [endDate, setEndDate] = reactExports.useState(hooks().add(7, "days").format("YYYY-MM-DD"));
-      const [company, setCompany] = reactExports.useState("all");
-      const [companyNameOption, setCompanyNameOption] = reactExports.useState({});
-      const [bookingStatus, setBookingStatus] = reactExports.useState("confirmed");
-      const [bookingStatuses, setBookingStatuses] = reactExports.useState({});
-      const rowsPerPage = 50;
-      const navigate = useNavigate();
-      reactExports.useEffect(() => {
-        fetchOptions();
-        fetchBookings();
-      }, []);
-      const fetchOptions = async () => {
-        try {
-          const response = await axios.get(getUrl("options-data"));
-          if (response.status === 200 && response.data.success) {
-            setCompanyNameOption(response.data.data.companyNames);
-            setBookingStatuses(response.data.data.bookingStatuses);
-          } else {
-            y.error(response.data.message || "Failed to fetch options");
-          }
-        } catch (error) {
-          console.error("Error fetching options:", error);
-          y.error("Failed to fetch options");
-        }
-      };
-      const fetchBookings = async () => {
-        if (!startDate || !endDate || !company) {
-          y.error("Please select start date, end date, and company.");
-          return;
-        }
-        setLoading(true);
-        try {
-          const response = await axios.get(getUrl("get-booking-data"), {
-            params: { startDate, endDate, company, bookingStatus }
-            // Include bookingStatus
-          });
-          if (response.status === 200 && response.data.success) {
-            setBookings(response.data.data);
-          } else {
-            y.error(response.data.message || "Failed to fetch bookings");
-          }
-        } catch (error) {
-          console.error("Error fetching bookings:", error);
-          y.error("Failed to fetch bookings");
-        } finally {
-          setLoading(false);
-        }
-      };
-      const handleDelete = async (id) => {
-        if (!window.confirm("Are you sure you want to delete this booking?")) return;
-        try {
-          const response = await axios.delete(`${getUrl("delete-booking-data")}/${id}`);
-          if (response.status === 200 && response.data.success) {
-            y.success("Booking deleted successfully");
-            fetchBookings();
-          } else {
-            y.error(response.data.message || "Failed to delete booking");
-          }
-        } catch (error) {
-          console.error("Error deleting booking:", error);
-          y.error("Failed to delete booking");
-        }
-      };
-      const pageCount = Math.ceil(bookings.length / rowsPerPage);
-      const displayedRows = bookings.slice(currentPage * rowsPerPage, (currentPage + 1) * rowsPerPage);
-      return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-2 bg-white shadow-md rounded-md max-w-5xl mx-auto", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between items-center mb-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-lg font-bold", children: "Booking List" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs(
-            "button",
-            {
-              onClick: () => navigate("/booking-create"),
-              className: "px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600 flex items-center",
-              children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(FaPencilAlt, { className: "mr-2" }),
-                " Create Booking"
-              ]
-            }
-          )
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-4 mb-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "input",
-            {
-              type: "date",
-              value: startDate,
-              onChange: (e) => setStartDate(e.target.value),
-              className: "p-2 border rounded-md",
-              required: true
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "input",
-            {
-              type: "date",
-              value: endDate,
-              onChange: (e) => setEndDate(e.target.value),
-              className: "p-2 border rounded-md",
-              required: true
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs(
-            "select",
-            {
-              value: company,
-              onChange: (e) => setCompany(e.target.value),
-              className: "p-2 border rounded-md",
-              required: true,
-              children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "all", children: "All" }),
-                Object.keys(companyNameOption).map((key) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: key, children: companyNameOption[key] }, key))
-              ]
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "select",
-            {
-              value: bookingStatus,
-              onChange: (e) => setBookingStatus(e.target.value),
-              className: "p-2 border rounded-md",
-              required: true,
-              children: Object.keys(bookingStatuses).map((key) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: key, children: bookingStatuses[key] }, key))
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              onClick: fetchBookings,
-              className: "px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600",
-              children: "Submit"
-            }
-          )
-        ] }),
-        loading ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-center text-gray-500", children: "Loading bookings..." }) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "overflow-x-auto", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "w-full border-collapse border border-gray-300", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { className: "bg-gray-100", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Guest" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Company" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Check-In" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Check-Out" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Room No" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Status" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "border p-2", children: "Actions" })
-          ] }) }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: displayedRows.map((booking) => /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { className: "hover:bg-gray-50", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-2", children: booking.guest_name }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-2", children: booking.company_name }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-2", children: booking.check_in_date }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-2", children: booking.check_out_date }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-2", children: booking.room_no }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "border p-2", children: booking.booking_status }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("td", { className: "border p-2 flex gap-2", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "button",
-                {
-                  className: "bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded",
-                  onClick: () => navigate(`/booking-edit/${booking._id}`),
-                  children: "Edit"
-                }
-              ),
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "button",
-                {
-                  className: "bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded",
-                  onClick: () => handleDelete(booking._id),
-                  children: "Delete"
-                }
-              )
-            ] })
-          ] }, booking._id)) })
-        ] }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          ReactPaginate,
-          {
-            previousLabel: "← Previous",
-            nextLabel: "Next →",
-            breakLabel: "...",
-            pageCount,
-            marginPagesDisplayed: 2,
-            pageRangeDisplayed: 3,
-            onPageChange: ({ selected }) => setCurrentPage(selected),
-            containerClassName: "flex justify-center mt-4 space-x-2",
-            pageClassName: "px-3 py-1 border rounded-md cursor-pointer",
-            activeClassName: "bg-blue-500 text-white",
-            previousClassName: "px-3 py-1 border rounded-md cursor-pointer",
-            nextClassName: "px-3 py-1 border rounded-md cursor-pointer",
-            disabledClassName: "opacity-50 cursor-not-allowed"
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Lt$1, {})
       ] });
     };
     const EditBooking = () => {
@@ -22748,7 +22608,7 @@ var require_index_001 = __commonJS({
           const response = await axios.put(`${getUrl("save-booking")}/${id}`, formData);
           if (response.status === 200 && response.data.success) {
             y.success("Booking updated successfully!");
-            setTimeout(() => navigate("/bookings"), 500);
+            fetchBookingData();
           } else {
             y.error(response.data.message || "Some Error Occurred");
           }
@@ -22928,7 +22788,7 @@ var require_index_001 = __commonJS({
           children: [
             { index: true, element: /* @__PURE__ */ jsxRuntimeExports.jsx(ForeCast, {}) },
             { path: "forecast-data", element: /* @__PURE__ */ jsxRuntimeExports.jsx(ForeCast, {}) },
-            { path: "bookings", element: /* @__PURE__ */ jsxRuntimeExports.jsx(BookingTable, {}) },
+            // {path:'bookings',element:<BookingTable/>},
             { path: "booking-create", element: /* @__PURE__ */ jsxRuntimeExports.jsx(BookingForm, {}) },
             { path: "booking-edit/:id", element: /* @__PURE__ */ jsxRuntimeExports.jsx(EditBooking, {}) },
             { path: "about", element: /* @__PURE__ */ jsxRuntimeExports.jsx(About, {}) }
@@ -22943,4 +22803,4 @@ var require_index_001 = __commonJS({
   }
 });
 export default require_index_001();
-//# sourceMappingURL=index-CPwODKIw.js.map
+//# sourceMappingURL=index--wJyVjHi.js.map

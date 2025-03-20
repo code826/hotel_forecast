@@ -651,6 +651,10 @@
     right: calc(var(--spacing) * 4);
   }
 
+  .z-50 {
+    z-index: 50;
+  }
+
   .\!container {
     width: 100% !important;
   }
@@ -817,6 +821,10 @@
 
   .w-48 {
     width: calc(var(--spacing) * 48);
+  }
+
+  .w-\[150px\] {
+    width: 150px;
   }
 
   .w-full {
